@@ -3,15 +3,15 @@ Le package turbidata est un package destiné à faciliter une analyse de résult
 ## Installation
 Pour l'installer, l'exécuter :
 ```r
-remotes::install_github('riedam/turbidata')
+remotes::install_github('riedam/turbidata', dependencies = TRUE)
 ```
 Une fois installé, ne pas oublier de l'importer
 ```r
 library(turbidata)
 ```
-Obtenir la version du package :
+Controller la version du package :
 ```r
-packageVersion('turbidata')
+turbidata_version_check()
 ```
 
 ## Aquisition des données
@@ -50,7 +50,6 @@ Racine du projet/
  |- .RData #Fichier généré par RStudio
  |- .Rhistory #Fichier généré par RStudio
  |- <nom_projet>.Rproj #Fichier généré par RStudio
-
 ```
 
 ## Code
@@ -67,7 +66,6 @@ A partir de ce moment-là, il est alors possible de d'exécuter divers commandes
 Par défault, lors de l'importation, les données sont en format absolu, au même titre que lors de l'utilisation du logiciel turbisoft. Il est néanmoins possible de passer d'un état à l'autre par l'utilisation des commandes suivante :
 ```r
 test_data$use_relative()
-
 test_data$use_absolute()
 ```
 Important
@@ -97,9 +95,22 @@ test_data$ggplot
 test_data$average_area(min, max)$ggplot
 ```
 
+#### gganim
+Identique à `$ggplot` mais en version annimé. Attention : le temps de rendu peut être long. Exemples :
+```r
+test_data$gganim
+
+```
+
 #### Fichier
 Il est possible d'exporter les données sous forme de fichier pour les analyser avec un autre programme. Par défaut, le fichier est exporté sous format `csv` dans le dossier `output/`. L'export peut se faire directement sur les données relatif/absolue ou bien sur des données calculées (Zone des valeurs moyennes). Exemples :
 ```r
 test_data$export()
 test_data$average_area(min, max)$export()
 ```
+Footer
+© 2022 GitHub, Inc.
+Footer navigation
+[Terms](https://docs.github.com/en/github/site-policy/github-terms-of-service)
+[Privacy](https://docs.github.com/en/github/site-policy/github-privacy-statement)
+[Security](https://github.com/security)
